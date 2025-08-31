@@ -1,0 +1,359 @@
+/* ===== Phase 9.5: Course Schedule Section ===== */
+.bfc-schedule-section {
+  background: linear-gradient(135deg, #0C1F1A 0%, #1A2F28 100%);
+  padding: 120px 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.bfc-schedule-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(189, 168, 115, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.bfc-schedule-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.bfc-schedule-title {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 20px 0;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #FFFFFF;
+  position: relative;
+}
+
+.bfc-schedule-title::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #BDA873 50%, transparent 100%);
+}
+
+.bfc-schedule-subtitle {
+  font-size: 18px;
+  text-align: center;
+  margin: 0 0 80px 0;
+  opacity: 0.8;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #E8E4D8;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Timeline */
+.bfc-schedule-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+/* Week Cards */
+.bfc-schedule-week {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(189, 168, 115, 0.2);
+  border-radius: 24px;
+  padding: 40px;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.bfc-schedule-week::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #BDA873, #D4C08A);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.bfc-schedule-week:hover {
+  transform: translateY(-8px);
+  border-color: rgba(189, 168, 115, 0.4);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+}
+
+.bfc-schedule-week:hover::before {
+  opacity: 1;
+}
+
+/* Week Header */
+.bfc-schedule-week-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(189, 168, 115, 0.2);
+}
+
+.bfc-schedule-week-number {
+  background: linear-gradient(135deg, #BDA873, #D4C08A);
+  color: #0C1F1A;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  min-width: 120px;
+  text-align: center;
+}
+
+.bfc-schedule-week-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+/* Week Content */
+.bfc-schedule-week-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .bfc-schedule-week-content {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+/* Schedule Items */
+.bfc-schedule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.bfc-schedule-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(189, 168, 115, 0.3);
+  transform: translateY(-2px);
+}
+
+.bfc-schedule-item-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(189, 168, 115, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(189, 168, 115, 0.2);
+}
+
+.bfc-schedule-item-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.bfc-schedule-item-text h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 8px 0;
+  line-height: 1.3;
+}
+
+.bfc-schedule-item-text p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #E8E4D8;
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* CTA Section */
+.bfc-schedule-cta {
+  text-align: center;
+}
+
+.bfc-schedule-cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #BDA873 0%, #D4C08A 100%);
+  color: #0C1F1A;
+  border: 2px solid #BDA873;
+  padding: 18px 36px;
+  border-radius: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 18px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 24px rgba(189, 168, 115, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.bfc-schedule-cta-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+.bfc-schedule-cta-button:hover::before {
+  left: 100%;
+}
+
+.bfc-schedule-cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(189, 168, 115, 0.4);
+  background: linear-gradient(135deg, #D4C08A 0%, #BDA873 100%);
+}
+
+.bfc-schedule-cta-subcopy {
+  font-size: 14px;
+  color: #E8E4D8;
+  margin: 16px 0 0 0;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .bfc-schedule-section {
+    padding: 80px 0;
+  }
+  
+  .bfc-schedule-inner {
+    padding: 0 24px;
+  }
+  
+  .bfc-schedule-title {
+    font-size: 28px;
+  }
+  
+  .bfc-schedule-subtitle {
+    font-size: 16px;
+    margin-bottom: 60px;
+  }
+  
+  .bfc-schedule-week {
+    padding: 32px 24px;
+  }
+  
+  .bfc-schedule-week-header {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+  }
+  
+  .bfc-schedule-week-number {
+    min-width: auto;
+    width: fit-content;
+  }
+  
+  .bfc-schedule-week-title {
+    font-size: 20px;
+  }
+  
+  .bfc-schedule-week-content {
+    gap: 20px;
+  }
+  
+  .bfc-schedule-item {
+    padding: 20px;
+  }
+  
+  .bfc-schedule-item-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+  
+  .bfc-schedule-item-text h4 {
+    font-size: 16px;
+  }
+  
+  .bfc-schedule-item-text p {
+    font-size: 14px;
+  }
+  
+  .bfc-schedule-cta-button {
+    padding: 16px 32px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bfc-schedule-section {
+    padding: 60px 0;
+  }
+  
+  .bfc-schedule-inner {
+    padding: 0 20px;
+  }
+  
+  .bfc-schedule-title {
+    font-size: 24px;
+  }
+  
+  .bfc-schedule-week {
+    padding: 24px 20px;
+  }
+  
+  .bfc-schedule-item {
+    padding: 16px;
+  }
+  
+  .bfc-schedule-item-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+  
+  .bfc-schedule-item-text h4 {
+    font-size: 15px;
+  }
+  
+  .bfc-schedule-item-text p {
+    font-size: 13px;
+  }
+}
+
